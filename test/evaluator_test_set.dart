@@ -166,6 +166,11 @@ class RealEvaluatorTests extends TestSet {
       (x ^ two) ^ (one / three): closeTo(1, EPS),
       x ^ (-(two / three)): closeTo(1, EPS),
       one / (x ^ (two / three)): closeTo(1, EPS),
+      // Odd numerators keep the rewritten base negative.
+      x ^ (one / one): -1.0,
+      x ^ (one / three): isNaN,
+      x ^ (three / one): -1.0,
+      x ^ (-(one / three)): isNaN,
     };
 
     var ctx = ContextModel()..bindVariable(x, -Number(1));
