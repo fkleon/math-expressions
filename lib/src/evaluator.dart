@@ -500,7 +500,12 @@ class RealEvaluator extends ExpressionEvaluator<num> {
       var numerator = (op.second as Divide).first;
       var denominator = (op.second as Divide).second;
       var newBase = Power(base, numerator);
-      var newExponent = Number(1) / denominator;
+      // Evaluate the denominator so the new exponent is no longer a [Divide].
+      // Otherwise an odd numerator keeps the base negative and this rewrite
+      // repeats until the stack overflows.
+      denominator.accept(this);
+      var (denominatorValue,) = pop1();
+      var newExponent = Number(1 / denominatorValue);
       var newPower = Power(newBase, newExponent);
       return newPower.accept(this);
     }
