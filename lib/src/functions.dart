@@ -628,7 +628,7 @@ class Asin extends DefaultFunction {
 
   @override
   Expression derive(String toVar) =>
-      Number(1) / Sqrt(Number(1) - (arg ^ Number(2)));
+      arg.derive(toVar) / Sqrt(Number(1) - (arg ^ Number(2)));
 
   /// Possible simplifications:
   @override
@@ -653,7 +653,7 @@ class Acos extends DefaultFunction {
 
   @override
   Expression derive(String toVar) =>
-      -Number(1) / Sqrt(Number(1) - (arg ^ Number(2)));
+      -arg.derive(toVar) / Sqrt(Number(1) - (arg ^ Number(2)));
 
   /// Possible simplifications:
   @override
@@ -678,7 +678,7 @@ class Atan extends DefaultFunction {
 
   @override
   Expression derive(String toVar) =>
-      Number(1) / (Number(1) + (arg ^ Number(2)));
+      arg.derive(toVar) / (Number(1) + (arg ^ Number(2)));
 
   /// Possible simplifications:
   @override

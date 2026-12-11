@@ -646,6 +646,27 @@ class ExpressionTests extends TestSet {
       ],
       [Atan(x), 'x', '1.0 / (1.0 + x^2.0)', '1.0 / (1.0 + x^2.0)'],
 
+      // Inverse trigonometric functions must apply the chain rule for
+      // non-trivial arguments, e.g. d/dx arcsin(2x) = 2 / sqrt(1 - (2x)^2).
+      [
+        Asin(two * x),
+        'x',
+        '((2.0 * 1.0) + (0.0 * x)) / sqrt(1.0 - ((2.0 * x) ^ 2.0))',
+        '2.0 / sqrt(1.0 - ((2.0 * x) ^ 2.0))',
+      ],
+      [
+        Acos(two * x),
+        'x',
+        '(-((2.0 * 1.0) + (0.0 * x))) / sqrt(1.0 - ((2.0 * x) ^ 2.0))',
+        '-(2.0 / sqrt(1.0 - ((2.0 * x) ^ 2.0)))',
+      ],
+      [
+        Atan(two * x),
+        'x',
+        '((2.0 * 1.0) + (0.0 * x)) / (1.0 + ((2.0 * x) ^ 2.0))',
+        '2.0 / (1.0 + ((2.0 * x) ^ 2.0))',
+      ],
+
       [Abs(x), 'x', 'sgn(x) * 1.0', 'sgn(x)'],
       [
         Abs(two * x),
