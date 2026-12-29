@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `GrammarParser` binds factorial tighter than a power, so `2^3!` is
+  `2^(3!)` as in `ShuntingYardParser`, and `3!^2` can be parsed.
+
 ## [3.2.1] - 2026-12-12
 
 ### Fixed

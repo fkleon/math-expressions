@@ -160,12 +160,13 @@ class GrammarParser implements ExpressionParser {
 
     builder.primitive(implicitTerm);
 
+    // Factorial binds tighter than a power: 2^3! is 2^(3!).
+    builder.group().postfix(char('!').trim(), (e, op) => Factorial(e));
+
     // Binary operators (right associative)
     builder.group().right(char('^').trim(), (l, op, r) => Power(l, r));
 
     // Unary operators
-    builder.group().postfix(char('!').trim(), (e, op) => Factorial(e));
-
     builder.group()
       ..prefix(char('-').trim(), (op, e) => UnaryMinus(e))
       ..prefix(char('+').trim(), (op, e) => UnaryPlus(e));
