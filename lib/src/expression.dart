@@ -632,7 +632,12 @@ class Power extends BinaryOperator {
   }
 
   @override
-  String toString() => '($first^$second)';
+  String toString() {
+    final base = first;
+    // `^` binds tighter than a sign: `-1.0^2.0` is read as `-(1.0^2.0)`.
+    if (base is Number && base.value.isNegative) return '(($base)^$second)';
+    return '($base^$second)';
+  }
 
   /// Returns the exponential form of this operation.
   /// E.g. x^4 = e^(4*ln(x))
