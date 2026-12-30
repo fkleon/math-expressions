@@ -581,9 +581,9 @@ class Power extends BinaryOperator {
 
   /// Possible simplifications:
   ///
-  /// 1. 0^x = 0
-  /// 2. 1^x = 1
-  /// 3. x^0 = 1
+  /// 1. x^0 = 1, including 0^0
+  /// 2. 0^x = 0
+  /// 3. 1^x = 1
   /// 4. x^1 = x
   @override
   Expression simplify() {
@@ -605,16 +605,17 @@ class Power extends BinaryOperator {
     }
     */
 
+    // Checked first: 0^0 is 1, as in [RealEvaluator].
+    if (_isNumber(exponentOp, 0)) {
+      return Number(1.0); // x^0 = 1
+    }
+
     if (_isNumber(baseOp, 0)) {
       return baseOp; // 0^x = 0
     }
 
     if (_isNumber(baseOp, 1)) {
       return baseOp; // 1^x = 1
-    }
-
-    if (_isNumber(exponentOp, 0)) {
-      return Number(1.0); // x^0 = 1
     }
 
     if (_isNumber(exponentOp, 1)) {

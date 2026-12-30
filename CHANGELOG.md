@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `0^0` simplifies to `1`, which is what evaluating it gives, instead of `0`.
 - `GrammarParser` binds factorial tighter than a power, so `2^3!` is
   `2^(3!)` as in `ShuntingYardParser`, and `3!^2` can be parsed.
 

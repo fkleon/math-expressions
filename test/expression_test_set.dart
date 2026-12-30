@@ -357,6 +357,10 @@ class ExpressionTests extends TestSet {
     expect(exp.simplify(), TypeMatcher<Number>());
     expect((exp.simplify() as Number).value == 0, isTrue);
 
+    // 0^0 = 1, as when evaluated
+    exp = Power(0, 0);
+    expect((exp.simplify() as Number).value, 1);
+
     // 1^x = 1
     exp = Power(1, 'x');
     expect(exp.simplify(), TypeMatcher<Number>());
